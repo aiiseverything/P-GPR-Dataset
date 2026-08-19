@@ -1,7 +1,0 @@
-torch==2.13.0
-torchvision==0.28.0
-torchmetrics==1.9.0
-ultralytics==8.4.121
-numpy==2.3.4
-pillow==12.3.0
-matplotlib==3.11.1
