@@ -30,17 +30,23 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent
 
-TEST_DIR = ROOT / "dataset_all" / "test"
+DATASET_DIR = ROOT.parent / "dataset_grouped"
 
-YOLO_WEIGHT = ROOT / "runs" / "yolov8n_big-2" / "weights" / "best.pt"
+TEST_DIR = DATASET_DIR / "test"
 
-RTDETR_WEIGHT = ROOT / "runs" / "rtdetr_l-4" / "weights" / "best.pt"
+YOLO_WEIGHT = ROOT / "runs" / "yolov8n_big" / "weights" / "best.pt"
+
+RTDETR_WEIGHT = ROOT / "runs" / "rtdetr_l" / "weights" / "best.pt"
 
 FRCNN_WEIGHT = ROOT / "runs" / "frcnn" / "best.pth"
 
 RETINANET_WEIGHT = ROOT / "runs" / "retinanet" / "best.pth"
 
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+DEVICE = os.environ.get("FORCE_DEVICE") or (
+    "cuda" if torch.cuda.is_available()
+    else "mps" if torch.backends.mps.is_available()
+    else "cpu"
+)
 
 SCORE_THRESH = 0.25
 
@@ -367,7 +373,7 @@ def evaluate_ultralytics(weight_path, model_name):
         for c in range(len(CLASS_NAMES))
     }
     metrics = model.val(
-        data=str(ROOT / "dataset_all" / "data.yaml"),
+        data=str(DATASET_DIR / "data.yaml"),
         split="test",
         device=DEVICE,
         verbose=False
@@ -540,35 +546,51 @@ def main():
 
     results = []
 
-    results.append(
-        evaluate_torch_detector(
-            build_frcnn(),
-            FRCNN_WEIGHT,
-            "Faster R-CNN"
+    if FRCNN_WEIGHT.exists():
+        results.append(
+            evaluate_torch_detector(
+                build_frcnn(),
+                FRCNN_WEIGHT,
+                "Faster R-CNN"
+            )
         )
-    )
+    else:
+        print(f"[skip] Faster R-CNN weight not found: {FRCNN_WEIGHT}")
 
-    results.append(
-        evaluate_torch_detector(
-            build_retinanet(),
-            RETINANET_WEIGHT,
-            "RetinaNet"
+    if RETINANET_WEIGHT.exists():
+        results.append(
+            evaluate_torch_detector(
+                build_retinanet(),
+                RETINANET_WEIGHT,
+                "RetinaNet"
+            )
         )
-    )
-    results.append(
-        evaluate_ultralytics(
-            YOLO_WEIGHT,
-            "YOLOv8"
-        )
-    )
+    else:
+        print(f"[skip] RetinaNet weight not found: {RETINANET_WEIGHT}")
 
-    results.append(
-        evaluate_ultralytics(
-            RTDETR_WEIGHT,
-            "RT-DETR"
+    if YOLO_WEIGHT.exists():
+        results.append(
+            evaluate_ultralytics(
+                YOLO_WEIGHT,
+                "YOLOv8"
+            )
         )
-    )
-    
+    else:
+        print(f"[skip] YOLOv8 weight not found: {YOLO_WEIGHT}")
+
+    if RTDETR_WEIGHT.exists():
+        results.append(
+            evaluate_ultralytics(
+                RTDETR_WEIGHT,
+                "RT-DETR"
+            )
+        )
+    else:
+        print(f"[skip] RT-DETR weight not found: {RTDETR_WEIGHT}")
+
+    if not results:
+        print("\n没有可用的权重文件，跳过 benchmark。")
+        return
 
     print("\n==============================")
     print("Benchmark Results")

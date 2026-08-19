@@ -213,13 +213,20 @@ def evaluate_map(
 # Train
 # =====================================================
 
+def pick_device():
+    forced = os.environ.get("FORCE_DEVICE")
+    if forced:
+        return torch.device(forced)
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
 def train(args):
 
-    device = torch.device(
-        "cuda"
-        if torch.cuda.is_available()
-        else "cpu"
-    )
+    device = pick_device()
 
     train_ds = GPRYoloDataset(
         os.path.join(args.data, "train")
@@ -298,6 +305,12 @@ def train(args):
             optimizer.zero_grad()
 
             loss.backward()
+
+            # MPS backend: torchvision detection models (RPN/RoIAlign-adjacent
+            # ops) go NaN within a few steps without clipping -- reproduced on
+            # Faster R-CNN with identical data/seed (stable on CPU, not on
+            # MPS). Applied unconditionally since it's harmless on CUDA/CPU.
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
 
             optimizer.step()
 

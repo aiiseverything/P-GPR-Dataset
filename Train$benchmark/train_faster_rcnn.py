@@ -125,8 +125,19 @@ def evaluate_map(model, dataset, device, score_thresh=0.5):
     return float(np.mean(aps))
 
 
+def pick_device():
+    forced = os.environ.get('FORCE_DEVICE')
+    if forced:
+        return torch.device(forced)
+    if torch.cuda.is_available():
+        return torch.device('cuda')
+    if torch.backends.mps.is_available():
+        return torch.device('mps')
+    return torch.device('cpu')
+
+
 def train(args):
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = pick_device()
     print(f'[device] {device}  amp={args.amp}  num_workers={args.num_workers}')
     train_ds = GPRYoloDataset(os.path.join(args.data, 'train'))
     val_ds = GPRYoloDataset(os.path.join(args.data, 'val'))
@@ -159,6 +170,8 @@ def train(args):
                     loss_dict = model(imgs, targets)
                     loss = sum(loss_dict.values())
                 scaler.scale(loss).backward()
+                scaler.unscale_(optim)
+                torch.nn.utils.clip_grad_norm_(params, max_norm=5.0)
                 scaler.step(optim)
                 scaler.update()
             else:
@@ -167,6 +180,11 @@ def train(args):
                 loss = sum(loss_dict.values())
 
                 loss.backward()
+                # MPS backend: fasterrcnn_resnet50_fpn produces NaN gradients
+                # within a few steps without clipping (reproduced on CPU vs MPS
+                # with identical data/seed -- CPU stays stable unclipped, MPS
+                # does not). Harmless elsewhere, so applied unconditionally.
+                torch.nn.utils.clip_grad_norm_(params, max_norm=5.0)
                 optim.step()
             ep_loss += loss.item()
         sched.step()
@@ -236,7 +254,7 @@ def train(args):
 
 
 def evaluate(args):
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = pick_device()
     model = build_model().to(device)
     model.load_state_dict(torch.load(args.weights, map_location=device))
     model.eval()
