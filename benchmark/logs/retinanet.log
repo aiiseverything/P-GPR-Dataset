@@ -1,0 +1,103 @@
+train=188 val=54
+Downloading: "https://download.pytorch.org/models/retinanet_resnet50_fpn_coco-eeacb38b.pth" to /root/.cache/torch/hub/checkpoints/retinanet_resnet50_fpn_coco-eeacb38b.pth
+  0%|          | 0.00/130M [00:00<?, ?B/s]  0%|          | 128k/130M [00:00<03:26, 661kB/s]  0%|          | 384k/130M [00:00<01:38, 1.39MB/s]  1%|          | 1.00M/130M [00:00<00:41, 3.23MB/s]  2%|▏         | 2.75M/130M [00:00<00:16, 8.32MB/s]  6%|▌         | 7.62M/130M [00:00<00:05, 22.2MB/s] 14%|█▍        | 18.5M/130M [00:00<00:02, 51.2MB/s] 24%|██▎       | 30.6M/130M [00:00<00:01, 74.7MB/s] 29%|██▉       | 38.1M/130M [00:01<00:01, 54.3MB/s] 34%|███▍      | 44.2M/130M [00:01<00:01, 47.1MB/s] 38%|███▊      | 49.5M/130M [00:01<00:02, 34.5MB/s] 41%|████▏     | 53.8M/130M [00:01<00:02, 34.7MB/s] 45%|████▌     | 58.8M/130M [00:01<00:01, 38.0MB/s] 48%|████▊     | 63.0M/130M [00:01<00:02, 34.4MB/s] 51%|█████     | 66.8M/130M [00:02<00:02, 32.1MB/s] 54%|█████▍    | 70.1M/130M [00:02<00:02, 30.5MB/s] 56%|█████▌    | 73.2M/130M [00:02<00:02, 29.5MB/s] 59%|█████▊    | 76.2M/130M [00:02<00:01, 28.7MB/s] 61%|██████    | 79.1M/130M [00:02<00:01, 28.1MB/s] 63%|██████▎   | 81.9M/130M [00:02<00:01, 27.7MB/s] 65%|██████▍   | 84.6M/130M [00:02<00:01, 27.4MB/s] 67%|██████▋   | 87.2M/130M [00:02<00:01, 27.2MB/s] 69%|██████▉   | 89.9M/130M [00:03<00:01, 22.8MB/s] 71%|███████   | 92.4M/130M [00:03<00:01, 23.4MB/s] 74%|███████▍  | 96.6M/130M [00:03<00:01, 28.7MB/s] 76%|███████▋  | 99.5M/130M [00:03<00:01, 28.1MB/s] 79%|███████▊  | 102M/130M [00:03<00:01, 27.7MB/s]  81%|████████  | 105M/130M [00:03<00:00, 27.3MB/s] 83%|████████▎ | 108M/130M [00:03<00:00, 27.1MB/s] 85%|████████▍ | 110M/130M [00:03<00:00, 26.9MB/s] 87%|████████▋ | 113M/130M [00:03<00:00, 26.8MB/s] 89%|████████▉ | 116M/130M [00:04<00:00, 22.2MB/s] 91%|█████████ | 118M/130M [00:04<00:00, 23.1MB/s] 94%|█████████▍| 123M/130M [00:04<00:00, 28.6MB/s] 96%|█████████▋| 126M/130M [00:04<00:00, 28.0MB/s] 99%|█████████▊| 128M/130M [00:04<00:00, 27.6MB/s]100%|██████████| 130M/130M [00:04<00:00, 29.8MB/s]
+Epoch 1/100 loss=1.2783 val_mAP=0.0279 time=17.3s
+Best updated 0.0279
+Epoch 2/100 loss=0.7241 val_mAP=0.1061 time=15.3s
+Best updated 0.1061
+Epoch 3/100 loss=0.6261 val_mAP=0.1448 time=15.9s
+Best updated 0.1448
+Epoch 4/100 loss=0.5347 val_mAP=0.1829 time=15.7s
+Best updated 0.1829
+Epoch 5/100 loss=0.4916 val_mAP=0.3313 time=16.1s
+Best updated 0.3313
+Epoch 6/100 loss=0.4779 val_mAP=0.3120 time=15.8s
+Epoch 7/100 loss=0.3990 val_mAP=0.4417 time=15.6s
+Best updated 0.4417
+Epoch 8/100 loss=0.3593 val_mAP=0.3591 time=16.0s
+Epoch 9/100 loss=0.3216 val_mAP=0.3883 time=15.5s
+Epoch 10/100 loss=0.3094 val_mAP=0.4984 time=15.7s
+Best updated 0.4984
+Epoch 11/100 loss=0.2724 val_mAP=0.5296 time=15.8s
+Best updated 0.5296
+Epoch 12/100 loss=0.2769 val_mAP=0.4989 time=16.5s
+Epoch 13/100 loss=0.2656 val_mAP=0.6033 time=15.7s
+Best updated 0.6033
+Epoch 14/100 loss=0.2376 val_mAP=0.5290 time=15.7s
+Epoch 15/100 loss=0.2080 val_mAP=0.6112 time=15.6s
+Best updated 0.6112
+Epoch 16/100 loss=0.1882 val_mAP=0.6795 time=15.5s
+Best updated 0.6795
+Epoch 17/100 loss=0.1886 val_mAP=0.5759 time=16.0s
+Epoch 18/100 loss=0.1708 val_mAP=0.5950 time=15.7s
+Epoch 19/100 loss=0.1797 val_mAP=0.5546 time=15.8s
+Epoch 20/100 loss=0.1818 val_mAP=0.5760 time=15.4s
+Epoch 21/100 loss=0.1860 val_mAP=0.5374 time=15.5s
+Epoch 22/100 loss=0.1529 val_mAP=0.6225 time=15.8s
+Epoch 23/100 loss=0.1297 val_mAP=0.6417 time=15.9s
+Epoch 24/100 loss=0.1150 val_mAP=0.6236 time=15.5s
+Epoch 25/100 loss=0.1068 val_mAP=0.6316 time=15.5s
+Epoch 26/100 loss=0.1051 val_mAP=0.6510 time=15.4s
+Epoch 27/100 loss=0.0959 val_mAP=0.6692 time=15.5s
+Epoch 28/100 loss=0.1059 val_mAP=0.6425 time=16.0s
+Epoch 29/100 loss=0.1263 val_mAP=0.6832 time=15.8s
+Best updated 0.6832
+Epoch 30/100 loss=0.1412 val_mAP=0.5451 time=15.4s
+Epoch 31/100 loss=0.1290 val_mAP=0.5697 time=16.4s
+Epoch 32/100 loss=0.1202 val_mAP=0.6182 time=15.3s
+Epoch 33/100 loss=0.1138 val_mAP=0.4607 time=15.9s
+Epoch 34/100 loss=0.0936 val_mAP=0.6095 time=15.5s
+Epoch 35/100 loss=0.0614 val_mAP=0.6440 time=15.6s
+Epoch 36/100 loss=0.0514 val_mAP=0.6353 time=15.2s
+Epoch 37/100 loss=0.0473 val_mAP=0.6445 time=15.6s
+Epoch 38/100 loss=0.0451 val_mAP=0.6610 time=15.3s
+Epoch 39/100 loss=0.0489 val_mAP=0.6409 time=15.9s
+Epoch 40/100 loss=0.0467 val_mAP=0.6599 time=15.4s
+Epoch 41/100 loss=0.0450 val_mAP=0.6417 time=15.6s
+Epoch 42/100 loss=0.0465 val_mAP=0.6599 time=15.4s
+Epoch 43/100 loss=0.0434 val_mAP=0.6903 time=15.7s
+Best updated 0.6903
+Epoch 44/100 loss=0.0407 val_mAP=0.6877 time=15.9s
+Epoch 45/100 loss=0.0388 val_mAP=0.7170 time=15.6s
+Best updated 0.7170
+Epoch 46/100 loss=0.0399 val_mAP=0.6972 time=15.7s
+Epoch 47/100 loss=0.0413 val_mAP=0.7065 time=15.7s
+Epoch 48/100 loss=0.0389 val_mAP=0.7054 time=16.0s
+Epoch 49/100 loss=0.0391 val_mAP=0.6938 time=15.4s
+Epoch 50/100 loss=0.0405 val_mAP=0.7036 time=15.9s
+Epoch 51/100 loss=0.0415 val_mAP=0.6955 time=14.9s
+Epoch 52/100 loss=0.0413 val_mAP=0.7074 time=15.9s
+Epoch 53/100 loss=0.0427 val_mAP=0.7081 time=15.6s
+Epoch 54/100 loss=0.0470 val_mAP=0.7207 time=16.6s
+Best updated 0.7207
+Epoch 55/100 loss=0.0428 val_mAP=0.7111 time=14.8s
+Epoch 56/100 loss=0.0373 val_mAP=0.7081 time=15.8s
+Epoch 57/100 loss=0.0387 val_mAP=0.7091 time=15.7s
+Epoch 58/100 loss=0.0396 val_mAP=0.7048 time=15.9s
+Epoch 59/100 loss=0.0370 val_mAP=0.7137 time=15.8s
+Epoch 60/100 loss=0.0350 val_mAP=0.7147 time=15.7s
+Epoch 61/100 loss=0.0365 val_mAP=0.7147 time=15.5s
+Epoch 62/100 loss=0.0377 val_mAP=0.7193 time=15.5s
+Epoch 63/100 loss=0.0410 val_mAP=0.7366 time=15.5s
+Best updated 0.7366
+Epoch 64/100 loss=0.0422 val_mAP=0.7238 time=16.1s
+Epoch 65/100 loss=0.0387 val_mAP=0.7036 time=15.7s
+Epoch 66/100 loss=0.0371 val_mAP=0.7189 time=15.9s
+Epoch 67/100 loss=0.0297 val_mAP=0.7069 time=15.9s
+Epoch 68/100 loss=0.0213 val_mAP=0.7066 time=15.1s
+Epoch 69/100 loss=0.0188 val_mAP=0.7165 time=16.0s
+Epoch 70/100 loss=0.0190 val_mAP=0.7059 time=16.0s
+Epoch 71/100 loss=0.0190 val_mAP=0.7076 time=15.9s
+Epoch 72/100 loss=0.0179 val_mAP=0.7076 time=15.5s
+Epoch 73/100 loss=0.0183 val_mAP=0.7073 time=16.1s
+Epoch 74/100 loss=0.0196 val_mAP=0.7185 time=15.8s
+Epoch 75/100 loss=0.0195 val_mAP=0.7144 time=15.9s
+Epoch 76/100 loss=0.0191 val_mAP=0.7051 time=15.8s
+Epoch 77/100 loss=0.0194 val_mAP=0.7148 time=16.4s
+Epoch 78/100 loss=0.0212 val_mAP=0.7113 time=15.3s
+Epoch 79/100 loss=0.0222 val_mAP=0.7144 time=15.6s
+Epoch 80/100 loss=0.0226 val_mAP=0.7215 time=15.8s
+Epoch 81/100 loss=0.0203 val_mAP=0.7063 time=16.0s
+Epoch 82/100 loss=0.0196 val_mAP=0.7162 time=16.0s
+Epoch 83/100 loss=0.0201 val_mAP=0.7149 time=15.6s
+Early stopping at epoch 83
