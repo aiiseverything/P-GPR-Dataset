@@ -223,5 +223,4 @@ See [`citation.bib`](citation.bib).
 
 ## 9. Acknowledgments
 
-This work is supported by the National Key Research and Development Program of
-China under Grant No. 2022YFF0606900.
+This work was supported by the National Key Research and Development Program of China under Grant 2022YFF0606900 and the National Natural Science Foundation of China under Grant 62441229.
