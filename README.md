@@ -75,40 +75,48 @@ crop images to a fixed horizontal length for augmentation.
 
 | Split | Images | Ratio |
 |---|---|---|
-| train | 191 | ~70% |
-| val   | 56  | ~20% |
-| test  | 30  | ~10% |
-| **Total** | **277** | 100% |
+| train | 188 | ~69% |
+| val   | 54  | ~20% |
+| test  | 31  | ~11% |
+| **Total** | **273** | 100% |
 
-Annotated bounding boxes: **1,504** total — **381** `pipe` + **1,123** `steel`.
+Annotated bounding boxes: **1,490** total — **379** `pipe` + **1,111** `steel`.
 
 ### 3.4 Directory Layout
 
 ```
-dataset_all/
+P-GPR-Dataset/
 ├── data.yaml              # Ultralytics-style config (paths, nc=2, names)
 ├── README.md
 ├── LICENSE
 ├── citation.bib
-├── benchmark_results.xlsx # baseline results (this release)
-├── train/
-│   ├── images/   *.png
-│   └── labels/   *.txt
-├── val/
-│   ├── images/   *.png
-│   └── labels/   *.txt
-└── test/
-    ├── images/   *.png
-    └── labels/   *.txt
+├── benchmark/
+│   ├── benchmark_results.csv      # baseline overall results
+│   ├── per_class_results.csv      # per-class precision & recall
+│   ├── ap_iou_curve.png           # AP vs IoU threshold curves
+│   ├── benchmark.py               # evaluation script
+│   ├── train_*.py                 # training scripts for each model
+│   └── logs/                      # training logs
+└── dataset/
+    ├── data.yaml          # dataset-specific config
+    ├── train/
+    │   ├── images/   *.png
+    │   └── labels/   *.txt
+    ├── val/
+    │   ├── images/   *.png
+    │   └── labels/   *.txt
+    └── test/
+        ├── images/   *.png
+        └── labels/   *.txt
 ```
 
 `data.yaml`:
 
 ```yaml
 path: <dataset root>
-train: train/images
-val: val/images
-test: test/images
+train: dataset/train/images
+val: dataset/val/images
+test: dataset/test/images
 nc: 2
 names:
   0: steel
@@ -125,8 +133,8 @@ Train a YOLOv8 baseline with [Ultralytics](https://github.com/ultralytics/ultral
 
 ```bash
 pip install ultralytics
-yolo detect train data=dataset_all/data.yaml model=yolov8n.pt imgsz=640 epochs=300 patience=20
-yolo detect val   data=dataset_all/data.yaml model=runs/detect/train/weights/best.pt split=test
+yolo detect train data=data.yaml model=yolov8n.pt imgsz=640 epochs=300 patience=20
+yolo detect val   data=data.yaml model=runs/detect/train/weights/best.pt split=test
 ```
 
 ---
@@ -135,21 +143,45 @@ yolo detect val   data=dataset_all/data.yaml model=runs/detect/train/weights/bes
 
 Four widely used detectors were trained on the combined two-device data using a
 unified early-stopping rule (stop after 20 epochs without validation
-improvement). Full numbers are in [`benchmark_results.xlsx`](benchmark_results.xlsx);
-the per-IoU AP curves are in `ap_iou_curve.png`.
+improvement). Full numbers are in [`benchmark_results.csv`](benchmark/benchmark_results.csv);
+the per-IoU AP curves are in [`ap_iou_curve.png`](benchmark/ap_iou_curve.png).
+
+### 5.1 Overall Performance
 
 | Model | Precision | Recall | mAP@0.5 | mAP@[0.5:0.95] | FPS |
 |---|---|---|---|---|---|
-| Faster R-CNN | 0.752 | 0.968 | 0.917 | 0.507 | 18.0 |
-| RetinaNet    | 0.745 | 0.947 | 0.889 | 0.499 | 37.2 |
-| YOLOv8n      | 0.880 | 0.875 | 0.919 | 0.497 | 41.2 |
-| RT-DETR-L    | 0.335 | 0.771 | 0.509 | 0.265 | 31.3 |
+| Faster R-CNN | 0.605 | 0.689 | 0.572 | 0.276 | 20.6 |
+| RetinaNet    | 0.555 | 0.745 | 0.656 | 0.300 | 35.2 |
+| YOLOv8n      | 0.777 | 0.724 | 0.756 | 0.334 | 55.6 |
+| RT-DETR-L    | 0.429 | 0.613 | 0.541 | 0.257 | 34.1 |
+
+### 5.2 Per-Class Performance
+
+The table below shows precision and recall for each class separately. Steel (rebar)
+reflections constitute 74.6% of annotations, while pipe reflections account for 25.4%.
+
+| Model | Class | Precision | Recall |
+|---|---|---|---|
+| Faster R-CNN | steel | 0.635 | 0.703 |
+| Faster R-CNN | pipe  | 0.514 | 0.655 |
+| RetinaNet    | steel | 0.611 | 0.745 |
+| RetinaNet    | pipe  | 0.416 | 0.730 |
+| YOLOv8n      | steel | 0.801 | 0.760 |
+| YOLOv8n      | pipe  | 0.715 | 0.652 |
+| RT-DETR-L    | steel | 0.707 | 0.781 |
+| RT-DETR-L    | pipe  | 0.397 | 0.683 |
 
 **Observations.** Faster R-CNN, RetinaNet and YOLOv8 all reach satisfactory
 mAP@0.5, confirming the dataset is suitable for benchmarking pipeline detection
 despite the high noise of real GPR data. All methods degrade sharply at higher
 IoU thresholds, showing that precise localization of buried pipelines without
 domain priors remains an open problem.
+
+The per-class analysis reveals that **pipe detection is generally more challenging**
+than steel (rebar) detection across all models. YOLOv8 achieves the best balance,
+with strong performance on both classes. RT-DETR shows excellent steel detection
+but struggles with pipe precision. This suggests that the minority class (pipe)
+benefits from architectures with better feature balance.
 
 ---
 

@@ -1,0 +1,9 @@
+Model,Class,Precision,Recall
+Faster R-CNN,steel,0.635,0.703
+Faster R-CNN,pipe,0.514,0.655
+RetinaNet,steel,0.611,0.745
+RetinaNet,pipe,0.416,0.730
+YOLOv8,steel,0.801,0.760
+YOLOv8,pipe,0.715,0.652
+RT-DETR,steel,0.707,0.781
+RT-DETR,pipe,0.397,0.683
